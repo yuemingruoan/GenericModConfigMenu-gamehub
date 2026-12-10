@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "package_id": "com.gamehub.stardew.gmcm",
+  "kind": "mod",
+  "version": "1.0.0",
+  "name": "Generic Mod Config Menu (GameHub)",
+  "description": "In-game mod configuration UI and API framework for Stardew Valley on GameHub.ModRuntime.",
+  "authors": ["GameHub", "spacechase0 (original concept)"],
+  "game": {
+    "id": "steam:413150"
+  },
+  "environment": {
+    "game_os": ["windows"],
+    "arches": ["x64"]
+  },
+  "requires_interfaces": {
+    "gamehub.plugin": "^1.0.0"
+  },
+  "uses": {
+    "gamehub.plugin": [
+      {
+        "entry": "plugin/GenericModConfigMenu.ghmod.dll",
+        "dir": "plugin",
+        "kind": "managed",
+        "config_file": "config.json"
+      }
+    ]
+  }
+}
