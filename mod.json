@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "name": "Generic Mod Config Menu (GameHub)",
   "description": "In-game mod configuration UI and API framework for Stardew Valley on GameHub.ModRuntime.",
-  "authors": ["GameHub", "spacechase0 (original concept)"],
+  "authors": ["时雨"],
   "game": {
     "id": "steam:413150"
   },
