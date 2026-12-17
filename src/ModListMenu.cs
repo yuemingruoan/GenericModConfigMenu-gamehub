@@ -10,8 +10,9 @@ namespace GameHub.Stardew.GenericModConfigMenu;
 
 internal sealed class ModListMenu : IClickableMenu
 {
-    private const int RowHeight = 64;
+    private const int RowHeight = 84;
     private const int Padding = 36;
+    private const int ListTopOffset = 114;
 
     private readonly ConfigRegistry _registry;
     private readonly bool _isTitleScreen;
@@ -42,8 +43,8 @@ internal sealed class ModListMenu : IClickableMenu
         yPositionOnScreen = (Game1.uiViewport.Height - height) / 2;
 
         initializeUpperRightCloseButton();
-        _visibleRows = Math.Max(1, (height - 150) / RowHeight);
-        _scrollUpRect = new Rectangle(xPositionOnScreen + width - 64, yPositionOnScreen + 100, 44, 48);
+        _visibleRows = Math.Max(1, (height - ListTopOffset - 36) / RowHeight);
+        _scrollUpRect = new Rectangle(xPositionOnScreen + width - 64, yPositionOnScreen + ListTopOffset, 44, 48);
         _scrollDownRect = new Rectangle(xPositionOnScreen + width - 64, yPositionOnScreen + height - 88, 44, 48);
     }
 
@@ -133,7 +134,7 @@ internal sealed class ModListMenu : IClickableMenu
     private int GetRowIndexAt(int x, int y)
     {
         int listX = xPositionOnScreen + Padding;
-        int listY = yPositionOnScreen + 100;
+        int listY = yPositionOnScreen + ListTopOffset;
         int listW = width - Padding * 2 - 48;
 
         for (int i = 0; i < _visibleRows; i++)
@@ -158,11 +159,19 @@ internal sealed class ModListMenu : IClickableMenu
         Vector2 titleSize = Game1.dialogueFont.MeasureString(title);
         Utility.drawTextWithShadow(
             b, title, Game1.dialogueFont,
-            new Vector2(xPositionOnScreen + (width - titleSize.X) / 2f, yPositionOnScreen + 28),
+            new Vector2(xPositionOnScreen + (width - titleSize.X) / 2f, yPositionOnScreen + 22),
             Game1.textColor);
 
+        string subtitle = "Showing mods registered with Generic Mod Config Menu";
+        Vector2 subtitleSize = Game1.smallFont.MeasureString(subtitle);
+        b.DrawString(
+            Game1.smallFont,
+            subtitle,
+            new Vector2(xPositionOnScreen + (width - subtitleSize.X) / 2f, yPositionOnScreen + 74),
+            Color.SaddleBrown * 0.85f);
+
         int listX = xPositionOnScreen + Padding;
-        int listY = yPositionOnScreen + 100;
+        int listY = yPositionOnScreen + ListTopOffset;
         int listW = width - Padding * 2 - 48;
 
         if (_mods.Count == 0)
@@ -187,20 +196,30 @@ internal sealed class ModListMenu : IClickableMenu
 
                 drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), rowRect.X, rowRect.Y, rowRect.Width, rowRect.Height, tint, 1f, drawShadow: false);
 
+                string countLabel = $"{entry.Options.Count} {(entry.Options.Count == 1 ? "option" : "options")}";
+                Vector2 countSize = Game1.smallFont.MeasureString(countLabel);
+                float maxNameWidth = Math.Max(120f, rowRect.Width - countSize.X - 56f);
+                string displayName = TruncateToWidth(entry.ModName, Game1.smallFont, maxNameWidth);
+
                 Utility.drawTextWithShadow(
                     b,
-                    entry.ModName,
+                    displayName,
                     Game1.smallFont,
-                    new Vector2(rowRect.X + 20, rowRect.Y + 12),
+                    new Vector2(rowRect.X + 20, rowRect.Y + 11),
                     Game1.textColor);
 
-                string sub = $"{entry.ModId}  |  {entry.Options.Count} option(s)";
-                Vector2 subSize = Game1.smallFont.MeasureString(sub);
                 b.DrawString(
                     Game1.smallFont,
-                    sub,
-                    new Vector2(rowRect.Right - subSize.X - 20, rowRect.Y + 14),
-                    Color.SaddleBrown * 0.85f);
+                    countLabel,
+                    new Vector2(rowRect.Right - countSize.X - 20, rowRect.Y + 12),
+                    Color.SaddleBrown * 0.9f);
+
+                string modIdLine = TruncateToWidth(entry.ModId, Game1.smallFont, Math.Max(120f, rowRect.Width - 40f));
+                b.DrawString(
+                    Game1.smallFont,
+                    modIdLine,
+                    new Vector2(rowRect.X + 20, rowRect.Y + 42),
+                    Color.SaddleBrown * 0.78f);
             }
         }
 
@@ -214,5 +233,18 @@ internal sealed class ModListMenu : IClickableMenu
 
         upperRightCloseButton?.draw(b);
         drawMouse(b);
+    }
+
+    private static string TruncateToWidth(string text, SpriteFont font, float maxWidth)
+    {
+        if (string.IsNullOrEmpty(text) || font.MeasureString(text).X <= maxWidth)
+            return text;
+
+        const string ellipsis = "...";
+        int len = text.Length;
+        while (len > 1 && font.MeasureString(text.Substring(0, len) + ellipsis).X > maxWidth)
+            len--;
+
+        return text.Substring(0, len) + ellipsis;
     }
 }

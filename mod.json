@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package_id": "com.gamehub.stardew.gmcm",
   "kind": "mod",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Generic Mod Config Menu (GameHub)",
   "description": "In-game mod configuration UI and API framework for Stardew Valley on GameHub.ModRuntime.",
   "authors": ["spacechase0", "时雨"],

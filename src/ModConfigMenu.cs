@@ -346,10 +346,14 @@ internal sealed class ModConfigMenu : IClickableMenu
 
                 case ConfigOptionKind.Bool:
                 {
-                    Utility.drawTextWithShadow(b, label, Game1.smallFont, new Vector2(listX, rowY + 12), Game1.textColor);
                     bool val = opt.GetBool?.Invoke() ?? false;
-                    Rectangle src = val ? new Rectangle(236, 425, 9, 9) : new Rectangle(227, 425, 9, 9);
-                    b.Draw(Game1.mouseCursors, new Rectangle(ctrlX + 110, rowY + 8, 36, 36), src, Color.White);
+                    Utility.drawTextWithShadow(
+                        b,
+                        label,
+                        Game1.smallFont,
+                        new Vector2(listX, rowY + 12),
+                        val ? new Color(24, 110, 38) : Game1.textColor);
+                    DrawBoolToggle(b, new Rectangle(ctrlX + 80, rowY + 8, 100, 34), val);
                     break;
                 }
 
@@ -417,6 +421,26 @@ internal sealed class ModConfigMenu : IClickableMenu
             drawHoverText(b, _hoverTooltip, Game1.smallFont);
 
         drawMouse(b);
+    }
+
+    private static void DrawBoolToggle(SpriteBatch b, Rectangle rect, bool value)
+    {
+        Color fill = value ? new Color(46, 139, 64) : new Color(138, 118, 96);
+        Color border = value ? new Color(24, 86, 36) : new Color(92, 74, 58);
+
+        if (Game1.staminaRect != null)
+        {
+            b.Draw(Game1.staminaRect, new Rectangle(rect.X - 2, rect.Y - 2, rect.Width + 4, rect.Height + 4), border);
+            b.Draw(Game1.staminaRect, rect, fill);
+        }
+
+        string text = value ? "ON" : "OFF";
+        Vector2 size = Game1.smallFont.MeasureString(text);
+        Vector2 pos = new Vector2(
+            rect.X + (rect.Width - size.X) / 2f,
+            rect.Y + (rect.Height - size.Y) / 2f + 1f);
+        b.DrawString(Game1.smallFont, text, pos + new Vector2(1, 1), Color.Black * 0.45f);
+        b.DrawString(Game1.smallFont, text, pos, Color.White);
     }
 
     private static void DrawStepper(SpriteBatch b, int x, int y, string valueText, string leftLabel = "-", string rightLabel = "+")

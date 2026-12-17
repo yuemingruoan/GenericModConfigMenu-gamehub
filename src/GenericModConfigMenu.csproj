@@ -6,7 +6,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>GenericModConfigMenu.ghmod</AssemblyName>
     <RootNamespace>GameHub.Stardew.GenericModConfigMenu</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <AssemblyTitle>Generic Mod Config Menu (GameHub)</AssemblyTitle>
     <NoWarn>$(NoWarn);NETSDK1138</NoWarn>
   </PropertyGroup>

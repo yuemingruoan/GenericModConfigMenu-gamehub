@@ -1,6 +1,6 @@
 {
   "manifest": "mod.json",
-  "out": "dist/com.gamehub.stardew.gmcm-1.0.0.zip",
+  "out": "dist/com.gamehub.stardew.gmcm-1.0.1.zip",
   "files": [
     { "from": "LICENSE", "to": "LICENSE" },
     { "from": "README.md", "to": "README.md" },

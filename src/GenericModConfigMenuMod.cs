@@ -141,6 +141,9 @@ public sealed class GenericModConfigMenuMod : IGameHubMod
             Game1.smallFont,
             new Vector2(rect.X + (rect.Width - size.X) / 2f, rect.Y + (rect.Height - size.Y) / 2f + 2),
             Game1.textColor);
+
+        if (hovered && Game1.activeClickableMenu is TitleMenu titleMenu)
+            titleMenu.drawMouse(b);
     }
 
     private void OnButtonPressed(object? sender, GhButtonEventArgs e)
