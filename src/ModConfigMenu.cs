@@ -313,7 +313,7 @@ internal sealed class ModConfigMenu : IClickableMenu
 
         drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), xPositionOnScreen, yPositionOnScreen, width, height, Color.White);
 
-        string title = _entry.ModName;
+        string title = ModI18n.LocalizeModName(_entry.ModId, _entry.ModName);
         Vector2 titleSize = Game1.dialogueFont.MeasureString(title);
         Utility.drawTextWithShadow(
             b, title, Game1.dialogueFont,
@@ -396,7 +396,7 @@ internal sealed class ModConfigMenu : IClickableMenu
                 {
                     Utility.drawTextWithShadow(b, label, Game1.smallFont, new Vector2(listX, rowY + 12), Game1.textColor);
                     bool capturing = _capturingKeybindIndex == idx;
-                    string text = capturing ? "Press key..." : (opt.GetKeybind?.Invoke() ?? GhButton.None).ToString();
+                    string text = capturing ? ModI18n.Get("config.press_key", "Press key...") : (opt.GetKeybind?.Invoke() ?? GhButton.None).ToString();
                     DrawPill(b, new Rectangle(ctrlX, rowY + 6, 260, 38), text, capturing ? Color.LightGoldenrodYellow : Color.White);
                     break;
                 }
@@ -411,9 +411,9 @@ internal sealed class ModConfigMenu : IClickableMenu
                 b.Draw(Game1.mouseCursors, _scrollDownRect, new Rectangle(421, 472, 11, 12), Color.White);
         }
 
-        DrawButton(b, _backButton, "Back");
-        DrawButton(b, _resetButton, "Reset Defaults");
-        DrawButton(b, _saveButton, "Save & Close");
+        DrawButton(b, _backButton, ModI18n.Get("config.back", "Back"));
+        DrawButton(b, _resetButton, ModI18n.Get("config.reset", "Reset Defaults"));
+        DrawButton(b, _saveButton, ModI18n.Get("config.save", "Save & Close"));
 
         upperRightCloseButton?.draw(b);
 
@@ -434,7 +434,7 @@ internal sealed class ModConfigMenu : IClickableMenu
             b.Draw(Game1.staminaRect, rect, fill);
         }
 
-        string text = value ? "ON" : "OFF";
+        string text = value ? ModI18n.Get("toggle.on", "ON") : ModI18n.Get("toggle.off", "OFF");
         Vector2 size = Game1.smallFont.MeasureString(text);
         Vector2 pos = new Vector2(
             rect.X + (rect.Width - size.X) / 2f,
