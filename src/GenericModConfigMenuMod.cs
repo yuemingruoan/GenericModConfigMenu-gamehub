@@ -22,6 +22,7 @@ public sealed class GenericModConfigMenuMod : IGameHubMod
     {
         _instance = this;
         _host = host;
+        ModI18n.Initialize(host.ModDirectory);
         _config = host.Config.Read<GmcmConfig>();
 
         var api = new GenericModConfigMenuApiImpl(this);
@@ -33,19 +34,19 @@ public sealed class GenericModConfigMenuMod : IGameHubMod
             modName: host.ModName,
             reset: () => _config = new GmcmConfig(),
             save: () => host.Config.Write(_config));
-        api.AddSectionTitle(host.ModId, () => "Generic Mod Config Menu");
+        api.AddSectionTitle(host.ModId, () => ModI18n.Get("gmcm.section", "Generic Mod Config Menu"));
         api.AddBoolOption(
             host.ModId,
             getValue: () => _config.ShowTitleScreenButton,
             setValue: v => _config.ShowTitleScreenButton = v,
-            name: () => "Show Title Screen Button",
-            tooltip: () => "Show the clickable Mod Config button on the Stardew Valley title screen.");
+            name: () => ModI18n.Get("gmcm.show_title_button.name", "Show Title Screen Button"),
+            tooltip: () => ModI18n.Get("gmcm.show_title_button.tooltip", "Show the clickable Mod Config button on the Stardew Valley title screen."));
         api.AddKeybind(
             host.ModId,
             getValue: () => _config.OpenMenuKey,
             setValue: v => _config.OpenMenuKey = v,
-            name: () => "Open Config Menu Hotkey",
-            tooltip: () => "Press this key in-game to open the GameHub Mod Configuration menu.");
+            name: () => ModI18n.Get("gmcm.open_hotkey.name", "Open Config Menu Hotkey"),
+            tooltip: () => ModI18n.Get("gmcm.open_hotkey.tooltip", "Press this key in-game to open the GameHub Mod Configuration menu."));
 
         InstallOptionsPagePatch();
 
@@ -91,8 +92,8 @@ public sealed class GenericModConfigMenuMod : IGameHubMod
     {
         try
         {
-            __instance.options.Add(new OptionsElement("GameHub Mods"));
-            __instance.options.Add(new OptionsButton("Mod Options", () => _instance?.OpenModListMenu()));
+            __instance.options.Add(new OptionsElement(ModI18n.Get("options.section", "GameHub Mods")));
+            __instance.options.Add(new OptionsButton(ModI18n.Get("options.button", "Mod Options"), () => _instance?.OpenModListMenu()));
         }
         catch (Exception ex)
         {
@@ -133,7 +134,7 @@ public sealed class GenericModConfigMenuMod : IGameHubMod
             0.85f,
             drawShadow: true);
 
-        string label = "Mod Config";
+        string label = ModI18n.Get("title.button", "Mod Config");
         Vector2 size = Game1.smallFont.MeasureString(label);
         Utility.drawTextWithShadow(
             b,

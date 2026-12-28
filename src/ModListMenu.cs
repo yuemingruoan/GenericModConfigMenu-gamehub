@@ -155,14 +155,14 @@ internal sealed class ModListMenu : IClickableMenu
 
         drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), xPositionOnScreen, yPositionOnScreen, width, height, Color.White);
 
-        string title = $"GameHub Mod Configuration ({_mods.Count})";
+        string title = ModI18n.Format("list.title", "GameHub Mod Configuration ({0})", _mods.Count);
         Vector2 titleSize = Game1.dialogueFont.MeasureString(title);
         Utility.drawTextWithShadow(
             b, title, Game1.dialogueFont,
             new Vector2(xPositionOnScreen + (width - titleSize.X) / 2f, yPositionOnScreen + 22),
             Game1.textColor);
 
-        string subtitle = "Showing mods registered with Generic Mod Config Menu";
+        string subtitle = ModI18n.Get("list.subtitle", "Showing mods registered with Generic Mod Config Menu");
         Vector2 subtitleSize = Game1.smallFont.MeasureString(subtitle);
         b.DrawString(
             Game1.smallFont,
@@ -178,7 +178,7 @@ internal sealed class ModListMenu : IClickableMenu
         {
             Utility.drawTextWithShadow(
                 b,
-                "No configurable GameHub mods registered yet.",
+                ModI18n.Get("list.empty", "No configurable GameHub mods registered yet."),
                 Game1.smallFont,
                 new Vector2(listX + 12, listY + 20),
                 Game1.textColor);
@@ -196,10 +196,13 @@ internal sealed class ModListMenu : IClickableMenu
 
                 drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), rowRect.X, rowRect.Y, rowRect.Width, rowRect.Height, tint, 1f, drawShadow: false);
 
-                string countLabel = $"{entry.Options.Count} {(entry.Options.Count == 1 ? "option" : "options")}";
+                string countLabel = entry.Options.Count == 1
+                    ? ModI18n.Format("list.option_single", "{0} option", entry.Options.Count)
+                    : ModI18n.Format("list.option_plural", "{0} options", entry.Options.Count);
                 Vector2 countSize = Game1.smallFont.MeasureString(countLabel);
                 float maxNameWidth = Math.Max(120f, rowRect.Width - countSize.X - 56f);
-                string displayName = TruncateToWidth(entry.ModName, Game1.smallFont, maxNameWidth);
+                string localizedModName = ModI18n.LocalizeModName(entry.ModId, entry.ModName);
+                string displayName = TruncateToWidth(localizedModName, Game1.smallFont, maxNameWidth);
 
                 Utility.drawTextWithShadow(
                     b,
